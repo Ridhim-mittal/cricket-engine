@@ -74,3 +74,25 @@ vector<Ball> readMatch(const string& path) {
 
     return balls;
 }
+
+
+vector<Ball>  readFolder(const string& folder)
+{
+    int matches = 0;
+    vector<Ball> fulldata;
+    for (const auto& entry : filesystem::directory_iterator(folder)) 
+    {
+        
+        if (entry.path().extension() != ".json") continue;
+
+        matches++;
+        string path = entry.path().string();
+        vector<Ball> matchdata = readMatch(path);
+        fulldata.insert(fulldata.end(), matchdata.begin(), matchdata.end());
+
+
+    }
+
+    cout << matches << endl;
+    return fulldata;
+}

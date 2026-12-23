@@ -6,15 +6,22 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    vector<Ball> balls = readMatch(argv[1]);
-    cout << balls.size() << " deliveries\n";
+    vector<Ball> fulldata = readFolder(argv[1]);
 
-    int runs = 0, faced = 0;
-    for (const auto& b : balls) {
-        if (b.batter == "BB McCullum") {
-            runs += b.batterRuns;
-            if (!b.isWide) faced++;
+
+    int kohliruns=0;
+
+    for(const auto& it : fulldata)
+    {
+        if(it.batterId ==  "ba607b88")
+        {
+            if(!it.isSuperOver)
+            {
+                kohliruns+=it.batterRuns;
+            }
+            
         }
     }
-    cout << "BB McCullum: " << runs << " off " << faced << "\n";
+
+    cout << kohliruns;
 }
