@@ -1,39 +1,20 @@
-#include<bits/stdc++.h>
-#include"json.hpp"
+#include "loader.h"
 
-using namespace std;
-using json = nlohmann::json;
-
-int main(int argc, char*argv[])
-{
-    if(argc < 2)
-    {
-        cout << "Fail" << endl;
+int main(int argc, char* argv[]) {
+    if (argc < 2) {
+        cout << "Usage: loader <match file>\n";
         return 1;
     }
 
-    ifstream file(argv[1]);
+    vector<Ball> balls = readMatch(argv[1]);
+    cout << balls.size() << " deliveries\n";
 
-    if(!file)
-    {
-        cout << "Could not find file" << endl;
-        return 1;
-
-    }
-
-    json match = json::parse(file);
-
-    const json& firstballdata = match["innings"][0]["overs"];
-
-    int totalfirst = 0;
-    for(const auto& balls : firstballdata)
-    {
-        for(const auto& ballby : balls["deliveries"])
-        {
-            totalfirst += ballby["runs"]["total"].get<int>();
+    int runs = 0, faced = 0;
+    for (const auto& b : balls) {
+        if (b.batter == "BB McCullum") {
+            runs += b.batterRuns;
+            if (!b.isWide) faced++;
         }
     }
-
-    cout << totalfirst;
+    cout << "BB McCullum: " << runs << " off " << faced << "\n";
 }
-
