@@ -20,6 +20,11 @@ vector<Ball> readMatch(const string& path) {
     vector<Ball> balls;
     int inningsNumber = 0;
 
+    string dateText = info["dates"][0].get<string>();
+    dateText.erase(remove(dateText.begin(), dateText.end(), '-'), dateText.end());
+    int date = stoi(dateText);
+    string venue = info.value("venue", "");
+
     for (const auto& innings : match["innings"]) {
         inningsNumber++;
         string batting = innings["team"].get<string>();
@@ -36,6 +41,8 @@ vector<Ball> readMatch(const string& path) {
 
                 Ball b;
                 b.matchId = matchId;
+                b.date = date;
+                b.venue = venue;
                 b.inningsNumber = inningsNumber;
                 b.over = over["over"].get<int>();
                 b.ballInOver = ballNumber;

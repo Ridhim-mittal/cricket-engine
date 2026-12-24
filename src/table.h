@@ -11,6 +11,10 @@ struct Table {
     Dictionary matches, teams, players, wicketKinds;
     vector<string> playerNames;
 
+    Dictionary venues;
+    vector<uint32_t> matchDate;
+    vector<uint16_t> matchVenue;
+
     vector<uint16_t> matchId, over;
     vector<uint16_t> battingTeam, bowlingTeam;
     vector<uint16_t> batter, bowler, playerOut;

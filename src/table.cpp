@@ -14,7 +14,12 @@ uint16_t Table::addPlayer(const string& id, const string& name) {
 }
 
 void Table::addBall(const Ball& b) {
-    matchId.push_back(matches.encode(b.matchId));
+    uint16_t m = matches.encode(b.matchId);
+    if (m == matchDate.size()) {
+        matchDate.push_back(b.date);
+        matchVenue.push_back(venues.encode(b.venue));
+    }
+    matchId.push_back(m);
     inningsNumber.push_back(b.inningsNumber);
     over.push_back(b.over);
     ballInOver.push_back(b.ballInOver);

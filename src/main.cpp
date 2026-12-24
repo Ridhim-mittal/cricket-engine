@@ -17,4 +17,7 @@ int main(int argc, char* argv[]) {
     cout << "teams:   " << table.teams.size() << "\n";
     cout << "players: " << table.playerNames.size() - 1 << "\n";
     cout << "bytes per Ball: " << sizeof(Ball) << "\n";
+    cout << "matches: " << table.matches.size() << "\n";
+    cout << "match dates: " << table.matchDate.size() << "\n";
+    cout << "match venues: " << table.matchVenue.size() << "\n";
 }
