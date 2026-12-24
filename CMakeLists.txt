@@ -4,6 +4,10 @@ project(CricketEngine CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(loader src/main.cpp src/loader.cpp)
-add_executable(dictionary_test src/dictionary.cpp)
+add_executable(loader
+    src/main.cpp
+    src/loader.cpp
+    src/dictionary.cpp
+    src/table.cpp)
 target_include_directories(loader PRIVATE third_party)
+
