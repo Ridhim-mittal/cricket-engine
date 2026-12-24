@@ -1,0 +1,26 @@
+#pragma once
+
+#include <bits/stdc++.h>
+
+#include "dictionary.h"
+#include "loader.h"
+
+using namespace std;
+
+struct Table {
+    Dictionary matches, teams, players, wicketKinds;
+    vector<string> playerNames;
+
+    vector<uint16_t> matchId, over;
+    vector<uint16_t> battingTeam, bowlingTeam;
+    vector<uint16_t> batter, bowler, playerOut;
+
+    vector<uint8_t> inningsNumber, ballInOver, isSuperOver;
+    vector<uint8_t> batterRuns, bowlerRuns, totalRuns;
+    vector<uint8_t> isWide, isNoBall, wicketKind;
+
+    Table();
+    uint16_t addPlayer(const string& id, const string& name);
+    void addBall(const Ball& b);
+    size_t size() const;
+};

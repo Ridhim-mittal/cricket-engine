@@ -65,6 +65,7 @@ vector<Ball> readMatch(const string& path) {
                     const json& wicket = ball["wickets"][0];
                     b.wicketKind = wicket["kind"].get<string>();
                     b.playerOut = wicket["player_out"].get<string>();
+                    b.playerOutId = people.value(b.playerOut, "");
                 }
 
                 balls.push_back(b);

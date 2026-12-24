@@ -25,6 +25,7 @@ struct Ball {
     bool isNoBall = false;
     string wicketKind;
     string playerOut;
+    string playerOutId;
 };
 
 vector<Ball> readMatch(const string& path);

@@ -1,27 +1,20 @@
 #include "loader.h"
+#include "table.h"
 
 int main(int argc, char* argv[]) {
     if (argc < 2) {
-        cout << "Usage: loader <match file>\n";
+        cout << "Usage: loader <data folder>\n";
         return 1;
     }
 
-    vector<Ball> fulldata = readFolder(argv[1]);
+    vector<Ball> balls = readFolder(argv[1]);
 
+    Table table;
+    for (const auto& b : balls) table.addBall(b);
 
-    int kohliruns=0;
-
-    for(const auto& it : fulldata)
-    {
-        if(it.batterId ==  "ba607b88")
-        {
-            if(!it.isSuperOver)
-            {
-                kohliruns+=it.batterRuns;
-            }
-            
-        }
-    }
-
-    cout << kohliruns;
+    cout << "balls:   " << balls.size() << "\n";
+    cout << "table:   " << table.size() << "\n";
+    cout << "teams:   " << table.teams.size() << "\n";
+    cout << "players: " << table.playerNames.size() - 1 << "\n";
+    cout << "bytes per Ball: " << sizeof(Ball) << "\n";
 }
