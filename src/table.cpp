@@ -43,3 +43,11 @@ void Table::addBall(const Ball& b) {
 size_t Table::size() const {
     return matchId.size();
 }
+
+
+int Table::findPlayer(const string& name) const {
+    for (size_t i = 0; i < playerNames.size(); i++) {
+        if (playerNames[i] == name) return i;
+    }
+    return -1;
+}

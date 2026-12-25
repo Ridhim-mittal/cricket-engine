@@ -101,6 +101,6 @@ vector<Ball>  readFolder(const string& folder)
 
     }
 
-    cout << matches << endl;
+   
     return fulldata;
 }

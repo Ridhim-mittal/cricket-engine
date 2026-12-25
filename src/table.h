@@ -25,6 +25,7 @@ struct Table {
 
     Table();
     uint16_t addPlayer(const string& id, const string& name);
+    int findPlayer(const string& name) const;
     void addBall(const Ball& b);
     size_t size() const;
 };
