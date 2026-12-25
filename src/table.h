@@ -28,4 +28,6 @@ struct Table {
     int findPlayer(const string& name) const;
     void addBall(const Ball& b);
     size_t size() const;
+    void save(const string& path) const;
+    void load(const string& path);
 };

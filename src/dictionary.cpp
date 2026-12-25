@@ -1,4 +1,5 @@
 #include "dictionary.h"
+#include "binary_io.h"
 
 uint16_t Dictionary::encode(const string& name) {
     auto it = codes.find(name);
@@ -30,4 +31,16 @@ const string& Dictionary::decode(uint16_t code) const {
 
 int Dictionary::size() const {
     return names.size();
+}
+
+void Dictionary::save(ofstream& out) const {
+    writeNames(out, names);
+}
+
+void Dictionary::load(ifstream& in) {
+    readNames(in, names);
+    codes.clear();
+    for (size_t i = 0; i < names.size(); i++) {
+        codes[names[i]] = i;
+    }
 }
