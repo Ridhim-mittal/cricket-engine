@@ -11,3 +11,4 @@ add_executable(loader
     src/table.cpp)
 target_include_directories(loader PRIVATE third_party)
 
+add_executable(query src/query.cpp src/table.cpp src/dictionary.cpp)
