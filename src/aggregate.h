@@ -1,3 +1,5 @@
+//same as group by in sql
+
 #pragma once
 
 #include"filter.h"

@@ -1,6 +1,7 @@
 #include "table.h"
 #include "filter.h"
 #include "aggregate.h"
+#include "sort.h"
 
 int main(int argc, char* argv[]) {
     if (argc < 2) {
@@ -55,6 +56,21 @@ vector<int64_t> allBalls = groupCount(table.batter, notWide, n);
 
 cout << "Kohli from groups: " << allRuns[kohli] << " off " << allBalls[kohli] << "\n";
 cout << "Dravid in death: " << allRuns[dravid] << " ("<< allBalls[dravid] << ")" << "\n";
+
+
+vector<double> strikeRate(n, 0);
+vector<uint32_t> players;
+for (size_t p = 0; p < n; p++) {
+    if (allBalls[p] >= 250) {                       // HAVING
+        strikeRate[p] = 100.0 * allRuns[p] / allBalls[p];
+        players.push_back(p);
+    }
+}
+
+for (uint32_t p : topN(strikeRate, players, 10, true)) {
+    cout << table.playerNames[p] << "  " << strikeRate[p]
+         << "  (" << allRuns[p] << " off " << allBalls[p] << ")\n";
+}
     
 
 }
