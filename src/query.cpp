@@ -1,4 +1,5 @@
 #include "table.h"
+#include "filter.h"
 
 int main(int argc, char* argv[]) {
     if (argc < 2) {
@@ -7,42 +8,25 @@ int main(int argc, char* argv[]) {
     }
 
     Table table;
-    auto start = chrono::steady_clock::now();
-    try {
-        table.load(argv[1]);
-    } catch (const exception& e) {
-        cout << e.what() << "\n";
-        return 1;
-    }
-    auto end = chrono::steady_clock::now();
+    table.load(argv[1]);
 
-    double ms = chrono::duration<double, milli>(end - start).count();
-    cout << "loaded " << table.size() << " balls in " << ms << " ms\n";
-
+   
     int kohli = table.findPlayer("V Kohli");
-    if (kohli == -1) {
-        cout << "V Kohli not found\n";
-        return 1;
-    }
+
+    Rows rows = allRows(table.size());
+    rows = filterBetween(table.batter, rows, kohli, kohli);
+    rows = filterBetween(table.over, rows, 15, 19);
+    rows = filterBetween(table.isSuperOver, rows, 0, 0);
 
     int64_t runs = 0, faced = 0;
-    for (size_t i = 0; i < table.size(); i++) {
-        if (table.batter[i] != kohli) continue;
-        if (table.over[i] < 15 || table.over[i] > 19) continue;
-        if (table.isSuperOver[i]) continue;
-
-        runs += table.batterRuns[i];
-        if (!table.isWide[i]) faced++;
+    for (uint32_t r : rows) {
+        runs += table.batterRuns[r];
+        if (!table.isWide[r]) faced++;
     }
-    cout << "V Kohli in overs 16-20: " << runs << " off " << faced;
-    if (faced > 0) cout << ", SR " << 100.0 * runs / faced;
-    cout << "\n";
+    cout << "V Kohli in overs 16-20: " << runs << " off " << faced << "\n";
 
+    
     int bumrah = table.findPlayer("JJ Bumrah");
-    if (bumrah == -1) {
-        cout << "JJ Bumrah not found\n";
-        return 1;
-    }
 
     vector<bool> countsForBowler(table.wicketKinds.size(), false);
     for (string kind : {"bowled", "caught", "caught and bowled",
@@ -51,13 +35,10 @@ int main(int argc, char* argv[]) {
         if (k != -1) countsForBowler[k] = true;
     }
 
-    int64_t wickets = 0;
-    for (size_t i = 0; i < table.size(); i++) {
-        if (table.bowler[i] != bumrah) continue;
-        if (table.over[i] < 15 || table.over[i] > 19) continue;
-        if (table.isSuperOver[i]) continue;
-
-        if (countsForBowler[table.wicketKind[i]]) wickets++;
-    }
-    cout << "JJ Bumrah wickets in overs 16-20: " << wickets << "\n";
+    rows = allRows(table.size());
+    rows = filterBetween(table.bowler, rows, bumrah, bumrah);
+    rows = filterBetween(table.over, rows, 15, 19);
+    rows = filterBetween(table.isSuperOver, rows, 0, 0);
+    rows = filterIn(table.wicketKind, rows, countsForBowler);
+    cout << "JJ Bumrah wickets in overs 16-20: " << rows.size() << "\n";
 }
