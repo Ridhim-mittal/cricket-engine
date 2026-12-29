@@ -1,5 +1,6 @@
 #include "table.h"
 #include "filter.h"
+#include "aggregate.h"
 
 int main(int argc, char* argv[]) {
     if (argc < 2) {
@@ -12,6 +13,7 @@ int main(int argc, char* argv[]) {
 
    
     int kohli = table.findPlayer("V Kohli");
+    int dravid = table.findPlayer("R Dravid");
 
     Rows rows = allRows(table.size());
     rows = filterBetween(table.batter, rows, kohli, kohli);
@@ -41,4 +43,18 @@ int main(int argc, char* argv[]) {
     rows = filterBetween(table.isSuperOver, rows, 0, 0);
     rows = filterIn(table.wicketKind, rows, countsForBowler);
     cout << "JJ Bumrah wickets in overs 16-20: " << rows.size() << "\n";
+
+
+Rows death = filterBetween(table.over, allRows(table.size()), 15, 19);
+death = filterBetween(table.isSuperOver, death, 0, 0);
+Rows notWide = filterBetween(table.isWide, death, 0, 0);
+
+size_t n = table.playerNames.size();
+vector<int64_t> allRuns = groupSum(table.batter, table.batterRuns, death, n);
+vector<int64_t> allBalls = groupCount(table.batter, notWide, n);
+
+cout << "Kohli from groups: " << allRuns[kohli] << " off " << allBalls[kohli] << "\n";
+cout << "Dravid in death: " << allRuns[dravid] << " ("<< allBalls[dravid] << ")" << "\n";
+    
+
 }
