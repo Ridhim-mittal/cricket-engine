@@ -3,8 +3,9 @@ import sys
 
 import pyreadr
 
-if len(sys.argv) < 4:
-    print("Usage: python make_players.py <player_meta.rda> <bowler_styles.csv> <output.csv>")
+if len(sys.argv) < 5:
+    print("Usage: python make_players.py <player_meta.rda> <bowler_styles.csv> "
+          "<player_fixes.csv> <output.csv>")
     sys.exit(1)
 
 
@@ -39,7 +40,15 @@ with open(sys.argv[2], encoding="utf-8", newline="") as f:
         player[0] = player[0] or row["name"]
         player[2] = player[2] or clean(row["source_style"])
 
-with open(sys.argv[3], "w", encoding="utf-8", newline="") as f:
+# Fixes come last and win over the other two sources
+with open(sys.argv[3], encoding="utf-8", newline="") as f:
+    for row in csv.DictReader(f):
+        player = players.setdefault(row["cricsheet_id"], ["", "", ""])
+        player[0] = player[0] or row["name"]
+        player[1] = row["batting_hand"] or player[1]
+        player[2] = clean(row["bowling_style"]) or player[2]
+
+with open(sys.argv[4], "w", encoding="utf-8", newline="") as f:
     writer = csv.writer(f)
     writer.writerow(["cricsheet_id", "name", "batting_hand", "bowling_style"])
     for player_id, (name, hand, style) in sorted(players.items()):
