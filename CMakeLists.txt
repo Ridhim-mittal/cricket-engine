@@ -9,6 +9,10 @@ add_executable(loader
     src/loader.cpp
     src/dictionary.cpp
     src/table.cpp)
+add_executable(answer_questions
+    tests/answer_questions.cpp
+    src/table.cpp
+    src/dictionary.cpp)
 target_include_directories(loader PRIVATE third_party)
 
 add_executable(query src/query.cpp src/table.cpp src/dictionary.cpp)
