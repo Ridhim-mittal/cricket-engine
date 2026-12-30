@@ -2,6 +2,7 @@
 #include "filter.h"
 #include "aggregate.h"
 #include "sort.h"
+#include "join.h"
 
 int main(int argc, char* argv[]) {
     if (argc < 2) {
@@ -70,6 +71,18 @@ for (size_t p = 0; p < n; p++) {
 for (uint32_t p : topN(strikeRate, players, 10, true)) {
     cout << table.playerNames[p] << "  " << strikeRate[p]
          << "  (" << allRuns[p] << " off " << allBalls[p] << ")\n";
+}
+
+
+
+PlayerInfo info = joinPlayers(table, readPlayers("C:/cricket-data/players.csv"));
+
+vector<int64_t> ballsPerStyle(info.styles.size(), 0);
+for (size_t i = 0; i < table.size(); i++) {
+    ballsPerStyle[info.styleOf[table.bowler[i]]]++;
+}
+for (int s = 0; s < info.styles.size(); s++) {
+    cout << info.styles.decode(s) << ": " << ballsPerStyle[s] << "\n";
 }
     
 
