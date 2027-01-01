@@ -32,4 +32,3 @@ struct Ball {
 };
 
 vector<Ball> readMatch(const string& path);
-vector<Ball> readFolder(const string& folder);
