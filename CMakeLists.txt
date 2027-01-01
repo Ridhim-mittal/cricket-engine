@@ -13,6 +13,15 @@ add_executable(answer_questions
     tests/answer_questions.cpp
     src/table.cpp
     src/dictionary.cpp)
+
+
+add_executable(time_kohli
+    tests/time_kohli.cpp
+    src/table.cpp
+    src/dictionary.cpp)
+    
 target_include_directories(loader PRIVATE third_party)
+
+
 
 add_executable(query src/query.cpp src/table.cpp src/dictionary.cpp)
